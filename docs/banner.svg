@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#16213e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="340" rx="18" fill="url(#bg)"/>
+  <g opacity="0.07" stroke="#ffffff">
+    <path d="M0 85 H1200 M0 170 H1200 M0 255 H1200 M150 0 V340 M300 0 V340 M450 0 V340 M600 0 V340 M750 0 V340 M900 0 V340 M1050 0 V340"/>
+  </g>
+
+  <text x="70" y="110" fill="#ffffff" font-size="58" font-weight="700">Wanderlust</text>
+  <text x="70" y="160" fill="url(#accent)" font-size="30" font-weight="600">DevSecOps CI/CD Pipeline</text>
+  <text x="70" y="205" fill="#cbd5e1" font-size="19">Jenkins  •  SonarQube  •  OWASP Dependency-Check  •  Trivy  •  Docker Compose  •  AWS EC2</text>
+  <rect x="70" y="228" width="150" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- shield -->
+  <g transform="translate(960,55)">
+    <path d="M90 0 L180 35 V110 C180 170 140 210 90 230 C40 210 0 170 0 110 V35 Z" fill="none" stroke="url(#accent)" stroke-width="6"/>
+    <path d="M50 115 L80 145 L135 85" fill="none" stroke="#4ade80" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- pipeline -->
+  <g transform="translate(70,262)" font-size="14" font-weight="600">
+    <rect x="0" y="0" width="120" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="60" y="25" text-anchor="middle" fill="#e2e8f0">Clone</text>
+    <rect x="140" y="0" width="120" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="200" y="25" text-anchor="middle" fill="#e2e8f0">SAST</text>
+    <rect x="280" y="0" width="120" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="340" y="25" text-anchor="middle" fill="#e2e8f0">Quality Gate</text>
+    <rect x="420" y="0" width="120" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="480" y="25" text-anchor="middle" fill="#e2e8f0">SCA</text>
+    <rect x="560" y="0" width="120" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+    <text x="620" y="25" text-anchor="middle" fill="#e2e8f0">Trivy Scan</text>
+    <rect x="700" y="0" width="120" height="40" rx="8" fill="#14532d" stroke="#22c55e"/>
+    <text x="760" y="25" text-anchor="middle" fill="#bbf7d0">Deploy</text>
+    <path d="M120 20 H140 M260 20 H280 M400 20 H420 M540 20 H560 M680 20 H700" stroke="#22d3ee" stroke-width="3"/>
+  </g>
+</svg>
