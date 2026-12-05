@@ -26,6 +26,7 @@ every commit is statically analysed, quality-gated, dependency-audited and vulne
 before it is containerised and deployed to AWS EC2.**
 
 [Pipeline](#-devsecops-pipeline) •
+[Proof](#-proof-of-work) •
 [Architecture](#%EF%B8%8F-deployment-architecture) •
 [Security Controls](#%EF%B8%8F-security-controls) •
 [Tech Stack](#-tech-stack) •
@@ -95,6 +96,24 @@ flowchart LR
 </p>
 
 *Jenkins Stage View of the `DevSecOps-01` job on AWS EC2: all six stages, average run time ≈ 1 min 44 s, with the OWASP report saved as a build artifact. Builds #21–#23 failed at the deploy stage. After debugging, build #24 ran green end to end.*
+
+---
+
+## 📸 Proof of Work
+
+Captured from the live pipeline on AWS EC2: Jenkins on `:8080`, SonarQube on `:9000`, and the app on port 80.
+
+🎬 **Screen recording:** [Video-proof/DesSecOps.mp4](Video-proof/DesSecOps.mp4). It shows the live Wanderlust site, the running containers, the SonarQube results, the Jenkins build history and the OWASP report.
+
+<table>
+<tr><td align="center" width="50%"><a href="Screenshot-proof/01-jenkins-pipeline-stage-view.png"><img src="Screenshot-proof/01-jenkins-pipeline-stage-view.png" alt="Jenkins Stage View: all 6 DevSecOps stages, build #24 green"/></a><br/><sub>Jenkins Stage View: all 6 DevSecOps stages, build #24 green</sub></td><td align="center" width="50%"><a href="Screenshot-proof/02-sonarqube-projects-overview.png"><img src="Screenshot-proof/02-sonarqube-projects-overview.png" alt="SonarQube project overview: bugs, vulnerabilities, hotspots, smells, duplication"/></a><br/><sub>SonarQube project overview: bugs, vulnerabilities, hotspots, smells, duplication</sub></td></tr>
+<tr><td align="center" width="50%"><a href="Screenshot-proof/03-sonarqube-quality-gate-dashboard.png"><img src="Screenshot-proof/03-sonarqube-quality-gate-dashboard.png" alt="SonarQube quality gate results on new code"/></a><br/><sub>SonarQube quality gate results on new code</sub></td><td align="center" width="50%"><a href="Screenshot-proof/04-sonarqube-hotspot-cors.png"><img src="Screenshot-proof/04-sonarqube-hotspot-cors.png" alt="Security hotspot: permissive CORS in <code>backend/server.js</code>"/></a><br/><sub>Security hotspot: permissive CORS in <code>backend/server.js</code></sub></td></tr>
+<tr><td align="center" width="50%"><a href="Screenshot-proof/05-sonarqube-hotspot-cors-detail.png"><img src="Screenshot-proof/05-sonarqube-hotspot-cors-detail.png" alt="Hotspot detail with the flagged line in context"/></a><br/><sub>Hotspot detail with the flagged line in context</sub></td><td align="center" width="50%"><a href="Screenshot-proof/06-sonarqube-hotspot-fingerprinting.png"><img src="Screenshot-proof/06-sonarqube-hotspot-fingerprinting.png" alt="Security hotspot: Express technology fingerprinting"/></a><br/><sub>Security hotspot: Express technology fingerprinting</sub></td></tr>
+<tr><td align="center" width="50%"><a href="Screenshot-proof/07-owasp-dependency-check-summary.png"><img src="Screenshot-proof/07-owasp-dependency-check-summary.png" alt="OWASP Dependency-Check: 61 dependencies scanned, 154 CVEs found"/></a><br/><sub>OWASP Dependency-Check: 61 dependencies scanned, 154 CVEs found</sub></td><td align="center" width="50%"><a href="Screenshot-proof/08-owasp-vulnerable-dependencies.png"><img src="Screenshot-proof/08-owasp-vulnerable-dependencies.png" alt="Vulnerable npm packages by severity (CRITICAL / HIGH / MEDIUM)"/></a><br/><sub>Vulnerable npm packages by severity (CRITICAL / HIGH / MEDIUM)</sub></td></tr>
+<tr><td align="center" width="50%"><a href="Screenshot-proof/09-docker-compose-deployed.png"><img src="Screenshot-proof/09-docker-compose-deployed.png" alt="Deploy stage result: backend, frontend and healthy MongoDB running via Docker Compose"/></a><br/><sub>Deploy stage result: backend, frontend and healthy MongoDB running via Docker Compose</sub></td></tr>
+</table>
+
+> **What the scans found:** SonarQube flagged 2 security hotspots (permissive CORS, Express fingerprinting), and OWASP Dependency-Check found 154 known CVEs across 48 npm dependencies. The quality gate is set to report rather than block, so the next step is fixing these findings and then making the gate fail the build ([Roadmap](#%EF%B8%8F-roadmap)).
 
 ---
 
@@ -180,6 +199,8 @@ wanderlust/
 │   ├── Dockerfile           # multi-stage: Vite build → nginx:alpine
 │   ├── nginx.conf           # SPA routing + /api reverse proxy
 │   └── src/                 # pages, components, layouts, tests
+├── Screenshot-proof/        # Jenkins, SonarQube, OWASP and deploy screenshots
+├── Video-proof/             # screen recording walkthrough
 └── docs/                    # banner + pipeline screenshot
 ```
 
